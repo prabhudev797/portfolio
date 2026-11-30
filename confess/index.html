@@ -7,6 +7,8 @@
     <title>Whisper in Secret | Anonymous Confessions</title>
     <meta name="description"
         content="Send anonymous advice, confessions, compliments, or thoughts safely and securely.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +43,7 @@
             background-color: var(--bg-dark);
             color: var(--text-primary);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -466,6 +469,18 @@
             font-size: 1.2rem;
         }
 
+        :focus-visible {
+            outline: 2px solid var(--accent-cyan);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
         /* Canvas Confetti */
         #confetti-canvas {
             position: fixed;
@@ -499,7 +514,7 @@
             textarea {
                 height: 150px;
                 padding: 14px 16px;
-                font-size: 0.98rem;
+                font-size: 1rem;
             }
 
             .submit-btn {
@@ -512,8 +527,8 @@
             }
 
             .prompt-chip {
-                font-size: 0.8rem;
-                padding: 6px 10px;
+                font-size: 0.85rem;
+                padding: 10px 12px;
             }
 
             .toast {
@@ -557,22 +572,22 @@
             <!-- Prompts -->
             <div class="prompts-container">
                 <div class="prompts-label">
-                    <i class="fa-solid fa-sparkles"></i> Need inspiration? Click to start:
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Need inspiration? Click to start:
                 </div>
                 <div class="prompts-grid">
-                    <button class="prompt-chip" data-prompt="There is something I've always wanted to tell you: ">💬
+                    <button type="button" class="prompt-chip" data-prompt="There is something I've always wanted to tell you: ">💬
                         Something I never said</button>
-                    <button class="prompt-chip" data-prompt="Here is an honest advice for you: ">💡 Honest
+                    <button type="button" class="prompt-chip" data-prompt="Here is an honest advice for you: ">💡 Honest
                         advice</button>
-                    <button class="prompt-chip" data-prompt="I really admire how you: ">💖 A secret compliment</button>
-                    <button class="prompt-chip" data-prompt="To be totally frank... ">🔥 Unfiltered thought</button>
+                    <button type="button" class="prompt-chip" data-prompt="I really admire how you: ">💖 A secret compliment</button>
+                    <button type="button" class="prompt-chip" data-prompt="To be totally frank... ">🔥 Unfiltered thought</button>
                 </div>
             </div>
 
             <!-- Input Form -->
             <form id="confessForm">
                 <div class="input-group">
-                    <textarea id="messageInput"
+                    <textarea id="messageInput" aria-label="Your message"
                         placeholder="Write your secret message here... (No identity or logs saved)" maxlength="1500"
                         required></textarea>
                 </div>
@@ -589,18 +604,18 @@
 
                 <!-- Emoji Bar -->
                 <div class="emoji-bar">
-                    <button type="button" class="emoji-btn" data-emoji="💖">💖</button>
-                    <button type="button" class="emoji-btn" data-emoji="🤫">🤫</button>
-                    <button type="button" class="emoji-btn" data-emoji="💌">💌</button>
-                    <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
-                    <button type="button" class="emoji-btn" data-emoji="🥺">🥺</button>
-                    <button type="button" class="emoji-btn" data-emoji="✨">✨</button>
-                    <button type="button" class="emoji-btn" data-emoji="🙈">🙈</button>
-                    <button type="button" class="emoji-btn" data-emoji="💭">💭</button>
-                    <button type="button" class="emoji-btn" data-emoji="🖤">🖤</button>
-                    <button type="button" class="emoji-btn" data-emoji="☕">☕</button>
-                    <button type="button" class="emoji-btn" data-emoji="🎉">🎉</button>
-                    <button type="button" class="emoji-btn" data-emoji="🤐">🤐</button>
+                    <button type="button" class="emoji-btn" aria-label="Add 💖" data-emoji="💖">💖</button>
+                    <button type="button" class="emoji-btn" aria-label="Add 🤫" data-emoji="🤫">🤫</button>
+                    <button type="button" class="emoji-btn" aria-label="Add 💌" data-emoji="💌">💌</button>
+                    <button type="button" class="emoji-btn" aria-label="Add 🔥" data-emoji="🔥">🔥</button>
+                    <button type="button" class="emoji-btn" aria-label="Add 🥺" data-emoji="🥺">🥺</button>
+                    <button type="button" class="emoji-btn" aria-label="Add ✨" data-emoji="✨">✨</button>
+                    <button type="button" class="emoji-btn" aria-label="Add 🙈" data-emoji="🙈">🙈</button>
+                    <button type="button" class="emoji-btn" aria-label="Add 💭" data-emoji="💭">💭</button>
+                    <button type="button" class="emoji-btn" aria-label="Add 🖤" data-emoji="🖤">🖤</button>
+                    <button type="button" class="emoji-btn" aria-label="Add ☕" data-emoji="☕">☕</button>
+                    <button type="button" class="emoji-btn" aria-label="Add 🎉" data-emoji="🎉">🎉</button>
+                    <button type="button" class="emoji-btn" aria-label="Add 🤐" data-emoji="🤐">🤐</button>
                 </div>
 
                 <!-- Submit Button -->
@@ -615,14 +630,17 @@
     </div>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast">
+    <div class="toast" id="toast" role="status" aria-live="polite">
         <i class="fa-solid fa-circle-check"></i>
         <span id="toastMessage">Message delivered safely ❤️</span>
     </div>
 
+    <script src="/confess/config.js"></script>
     <script>
         // --- Configuration & Initialization ---
-        let apiBaseUrl = "https://flyer-lists-biology-mart.trycloudflare.com";
+        const apiBaseUrl = window.CONFESS_API; // set in /confess/config.js
+        const MAX_LENGTH = 1500;
+        const PART_LIMIT = 1000;
 
         const messageInput = document.getElementById('messageInput');
         const charCounter = document.getElementById('charCounter');
@@ -635,9 +653,10 @@
         const toastMessage = document.getElementById('toastMessage');
 
         // --- Sound Synth (Web Audio API) ---
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let audioCtx = null;
         function playPopSound(freq = 600, type = 'sine', duration = 0.08) {
             try {
+                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
                 if (audioCtx.state === 'suspended') audioCtx.resume();
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
@@ -653,47 +672,59 @@
             } catch (e) { }
         }
 
-        // --- UUID Handler ---
-        async function initUUID() {
-            let userUuid = localStorage.getItem('user_uuid');
-
-            // If UUID is already present, keep and reuse it (no network fetch needed)
-            if (userUuid) {
-                return userUuid;
-            }
-
-            // Only fetch new UUID if not present in localStorage
+        // --- Network ---
+        // Stops waiting after 15 seconds, and never assumes the reply is JSON.
+        async function api(path, options = {}) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 15000);
             try {
-                const response = await fetch(`${apiBaseUrl}/get-uuid`);
-                if (response.ok) {
-                    const data = await response.json();
-                    if (data.uuid) {
-                        userUuid = data.uuid;
-                        localStorage.setItem('user_uuid', userUuid);
-                        return userUuid;
-                    }
-                }
+                const res = await fetch(`${apiBaseUrl}${path}`, { ...options, signal: ctrl.signal });
+                const data = await res.json().catch(() => ({}));
+                return { ok: res.ok, data };
             } catch (err) {
-                console.warn("Could not fetch UUID from server, generating client-side fallback.");
+                throw new Error("Could not reach the server. Please try again later.");
+            } finally {
+                clearTimeout(timer);
             }
-
-            // Client-side fallback if server fetch fails or is offline
-            if (!userUuid && window.crypto && window.crypto.randomUUID) {
-                userUuid = window.crypto.randomUUID();
-                localStorage.setItem('user_uuid', userUuid);
-            }
-
-            return userUuid;
         }
 
-        initUUID();
+        // --- UUID Handler ---
+        function localUUID() {
+            if (crypto.randomUUID) return crypto.randomUUID();
+            const b = crypto.getRandomValues(new Uint8Array(16));
+            b[6] = (b[6] & 0x0f) | 0x40;
+            b[8] = (b[8] & 0x3f) | 0x80;
+            const h = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+            return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+        }
+
+        async function initUUID() {
+            let uuid = null;
+            try { uuid = localStorage.getItem('user_uuid'); } catch (e) { }
+            if (uuid) return uuid;
+            try {
+                const { ok, data } = await api('/get-uuid');
+                if (ok && data.uuid) uuid = data.uuid;
+            } catch (e) { }
+            uuid = uuid || localUUID();
+            try { localStorage.setItem('user_uuid', uuid); } catch (e) { }
+            return uuid;
+        }
+
+        // Every message waits for this, so none is sent without an ID.
+        const uuidReady = initUUID();
 
         // --- Prompt Chips Event ---
         document.querySelectorAll('.prompt-chip').forEach(chip => {
             chip.addEventListener('click', () => {
                 playPopSound(520, 'sine');
                 const promptText = chip.getAttribute('data-prompt');
-                messageInput.value = promptText;
+                const typed = messageInput.value;
+                const onlyPrompt = [...document.querySelectorAll('.prompt-chip')]
+                    .some(c => c.dataset.prompt.trim() === typed.trim());
+                // Never erase what the person wrote: add the prompt on a new line instead.
+                const next = !typed.trim() || onlyPrompt ? promptText : `${typed.trimEnd()}\n${promptText}`;
+                if (next.length <= MAX_LENGTH) messageInput.value = next;
                 messageInput.focus();
                 updateCharCounter();
             });
@@ -707,7 +738,9 @@
                 const start = messageInput.selectionStart;
                 const end = messageInput.selectionEnd;
                 const text = messageInput.value;
-                messageInput.value = text.substring(0, start) + emoji + text.substring(end);
+                const next = text.substring(0, start) + emoji + text.substring(end);
+                if (next.length > MAX_LENGTH) return;
+                messageInput.value = next;
                 messageInput.selectionStart = messageInput.selectionEnd = start + emoji.length;
                 messageInput.focus();
                 updateCharCounter();
@@ -737,6 +770,19 @@
         messageInput.addEventListener('input', updateCharCounter);
 
         // --- Form Submission ---
+        let pending = null;
+
+        function splitMessage(text) {
+            if (text.length <= PART_LIMIT) return [text];
+            const max = PART_LIMIT - ' (Part 1/2)'.length;
+            const mid = Math.ceil(text.length / 2);
+            let pos = text.indexOf(' ', mid);
+            if (pos === -1 || pos > max) pos = mid;
+            // Do not cut an emoji in half.
+            if (/[\uDC00-\uDFFF]/.test(text[pos]) && /[\uD800-\uDBFF]/.test(text[pos - 1])) pos++;
+            return [text.substring(0, pos).trim() + ' (Part 1/2)', text.substring(pos).trim() + ' (Part 2/2)'];
+        }
+
         confessForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const rawMessage = messageInput.value.trim();
@@ -748,22 +794,16 @@
             btnSpinner.style.display = 'block';
 
             try {
-                // Check if message needs splitting (greater than 1000 and <= 1500)
-                if (rawMessage.length > 1000 && rawMessage.length <= 1500) {
-                    // Split into two parts
-                    const midIndex = Math.ceil(rawMessage.length / 2);
-                    // Find nearest space to cleanly split if possible
-                    let splitPos = rawMessage.indexOf(' ', midIndex);
-                    if (splitPos === -1 || splitPos > 1000) splitPos = midIndex;
-
-                    const part1 = rawMessage.substring(0, splitPos).trim() + " (Part 1/2)";
-                    const part2 = rawMessage.substring(splitPos).trim() + " (Part 2/2)";
-
-                    await sendSingleMessage(part1);
-                    await sendSingleMessage(part2);
-                } else {
-                    await sendSingleMessage(rawMessage);
+                if (rawMessage.length > MAX_LENGTH) throw new Error("Message is too long.");
+                // After a failed try, continue with the parts that were not sent yet.
+                if (!pending || pending.raw !== rawMessage) {
+                    pending = { raw: rawMessage, parts: splitMessage(rawMessage), sent: 0 };
                 }
+                while (pending.sent < pending.parts.length) {
+                    await sendSingleMessage(pending.parts[pending.sent]);
+                    pending.sent++;
+                }
+                pending = null;
 
                 // Success
                 playPopSound(880, 'sine', 0.2);
@@ -783,31 +823,28 @@
         });
 
         async function sendSingleMessage(msgText) {
-            const userUuid = localStorage.getItem('user_uuid');
-            const res = await fetch(`${apiBaseUrl}/message`, {
+            const { ok, data } = await api('/message', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: msgText, uuid: userUuid })
+                body: JSON.stringify({ message: msgText, uuid: await uuidReady })
             });
-
-            const data = await res.json();
-            if (!res.ok || !data.success) {
-                throw new Error(data.error || "Failed to send message");
-            }
-            return data;
+            if (!ok || !data.success) throw new Error(data.error || "Failed to send message");
         }
 
         // --- Toast Function ---
+        let toastTimer;
         function showToast(msg) {
+            clearTimeout(toastTimer);
             toastMessage.textContent = msg;
             toast.classList.add('show');
-            setTimeout(() => {
+            toastTimer = setTimeout(() => {
                 toast.classList.remove('show');
             }, 3500);
         }
 
         // --- Confetti Animation Effect ---
         function triggerConfetti() {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const canvas = document.getElementById('confetti-canvas');
             const ctx = canvas.getContext('2d');
             canvas.width = window.innerWidth;

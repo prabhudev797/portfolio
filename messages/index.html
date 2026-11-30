@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Anonymous Messages</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <!-- Only our own script files may run here, so text inside a message can never run as code. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +44,7 @@
             background-color: var(--bg-dark);
             color: var(--text-primary);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             padding: 30px 20px;
@@ -357,7 +363,7 @@
             border-radius: 14px;
             padding: 0 18px 0 48px;
             color: var(--text-primary);
-            font-size: 0.95rem;
+            font-size: 1rem;
             outline: none;
             transition: all 0.3s ease;
         }
@@ -541,6 +547,18 @@
             opacity: 1;
         }
 
+        :focus-visible {
+            outline: 2px solid var(--accent-cyan);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
         /* Mobile Responsiveness */
         @media (max-width: 576px) {
             body {
@@ -555,12 +573,20 @@
                 gap: 14px;
             }
             .top-actions {
+                flex-wrap: wrap;
                 width: 100%;
                 justify-content: space-between;
             }
             .action-btn {
                 padding: 8px 12px;
+                min-height: 44px;
                 font-size: 0.82rem;
+            }
+            .auth-card {
+                padding: 28px 20px;
+            }
+            .copy-btn {
+                min-height: 44px;
             }
             .card-header {
                 flex-direction: column;
@@ -602,11 +628,12 @@
 
             <form id="authForm">
                 <div class="auth-input-group">
-                    <input type="password" id="adminKeyInput" class="auth-input" placeholder="Enter Admin Secret Key..."
+                    <input type="password" id="adminKeyInput" aria-label="Admin key" class="auth-input" placeholder="Enter Admin Secret Key..."
                         required autocomplete="current-password">
                 </div>
                 <button type="submit" class="auth-btn" id="authBtn">Unlock Vault</button>
-                <div class="auth-error" id="authError">Invalid key! Access denied.</div>
+                <button type="button" class="action-btn" id="authApiBtn" style="margin: 14px auto 0;">Server API</button>
+                <div class="auth-error" id="authError" role="alert">Invalid key! Access denied.</div>
             </form>
         </div>
     </div>
@@ -655,7 +682,7 @@
             </div>
             <div class="stat-card">
                 <div class="stat-icon cyan">
-                    <i class="fa-solid fa-clock-history"></i>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
                 </div>
                 <div class="stat-info">
                     <div class="number" id="statLatest" style="font-size: 1.1rem; font-weight: 700;">Never</div>
@@ -668,7 +695,7 @@
         <div class="controls-bar">
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" class="search-input"
+                <input type="text" id="searchInput" aria-label="Search messages" class="search-input"
                     placeholder="Search messages by text or date...">
             </div>
         </div>
@@ -676,230 +703,21 @@
         <!-- Messages Container -->
         <main class="messages-list" id="messagesContainer">
             <div class="empty-state">
-                <i class="fa-solid fa-spinner fa-spin"></i>
-                <h3>Loading secret vault...</h3>
+                <i class="fa-solid fa-lock"></i>
+                <h3>Vault locked</h3>
             </div>
         </main>
 
     </div>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast">
+    <div class="toast" id="toast" role="status" aria-live="polite">
         <i class="fa-solid fa-circle-check" style="color: var(--accent-pink);"></i>
         <span id="toastText">Action completed</span>
     </div>
 
-    <script>
-        let apiBaseUrl = localStorage.getItem('api_base_url') || "https://flyer-lists-biology-mart.trycloudflare.com";
-        let adminKey = sessionStorage.getItem('admin_key') || localStorage.getItem('admin_key') || '';
-        let loadedMessages = [];
-
-        const authOverlay = document.getElementById('authOverlay');
-        const authForm = document.getElementById('authForm');
-        const adminKeyInput = document.getElementById('adminKeyInput');
-        const authError = document.getElementById('authError');
-        const messagesContainer = document.getElementById('messagesContainer');
-        const searchInput = document.getElementById('searchInput');
-
-        // Check authentication status on load
-        if (adminKey) {
-            fetchMessages();
-        }
-
-        authForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const inputKey = adminKeyInput.value.trim();
-            if (!inputKey) return;
-
-            adminKey = inputKey;
-            authError.style.display = 'none';
-
-            const authBtn = document.getElementById('authBtn');
-            const originalText = authBtn.innerHTML;
-            authBtn.disabled = true;
-            authBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Unlocking Vault...';
-
-            try {
-                const success = await fetchMessages();
-                if (success) {
-                    sessionStorage.setItem('admin_key', adminKey);
-                    localStorage.setItem('admin_key', adminKey);
-                } else {
-                    authError.style.display = 'block';
-                }
-            } finally {
-                authBtn.disabled = false;
-                authBtn.innerHTML = originalText;
-            }
-        });
-
-        async function fetchMessages() {
-            try {
-                const res = await fetch(`${apiBaseUrl}/messages`, {
-                    headers: {
-                        'x-admin-key': adminKey
-                    }
-                });
-
-                if (res.status === 401) {
-                    authOverlay.style.opacity = '1';
-                    authOverlay.style.visibility = 'visible';
-                    return false;
-                }
-
-                if (!res.ok) throw new Error("Failed to load messages.");
-
-                const data = await res.json();
-                loadedMessages = data;
-
-                // Hide overlay
-                authOverlay.style.opacity = '0';
-                authOverlay.style.visibility = 'hidden';
-
-                updateStats();
-                renderMessages(loadedMessages);
-                return true;
-
-            } catch (err) {
-                console.error(err);
-                if (authOverlay.style.visibility !== 'hidden') {
-                    authError.textContent = err.message || "Connection error";
-                    authError.style.display = 'block';
-                }
-                return false;
-            }
-        }
-
-        function updateStats() {
-            document.getElementById('statTotal').textContent = loadedMessages.length;
-
-            const todayStr = new Date().toISOString().split('T')[0];
-            const todayCount = loadedMessages.filter(m => m.time && m.time.startsWith(todayStr)).length;
-            document.getElementById('statToday').textContent = todayCount;
-
-            if (loadedMessages.length > 0 && loadedMessages[0].time) {
-                const relativeTime = formatRelativeTime(new Date(loadedMessages[0].time));
-                document.getElementById('statLatest').textContent = relativeTime;
-            } else {
-                document.getElementById('statLatest').textContent = 'None yet';
-            }
-        }
-
-        function renderMessages(messages) {
-            const query = searchInput.value.toLowerCase().trim();
-            const filtered = messages.filter(m => {
-                const content = (m.message || m.text || '').toLowerCase();
-                const timeStr = (m.time || '').toLowerCase();
-                const ipStr = (m.ip || '').toLowerCase();
-                return content.includes(query) || timeStr.includes(query) || ipStr.includes(query);
-            });
-
-            if (filtered.length === 0) {
-                messagesContainer.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fa-solid fa-inbox"></i>
-                        <h3>No messages found</h3>
-                        <p>${messages.length === 0 ? 'Your vault is empty. No confessions submitted yet!' : 'No messages match your search criteria.'}</p>
-                    </div>
-                `;
-                return;
-            }
-
-            messagesContainer.innerHTML = filtered.map((item, index) => {
-                const textContent = item.message || item.text || 'Empty message';
-                const hasId = item.id ? item.id.substring(0, 8) : `log-#${messages.length - index}`;
-                const isPart = textContent.includes('(Part ');
-                const formattedTime = item.time ? new Date(item.time).toLocaleString(undefined, {
-                    dateStyle: 'medium',
-                    timeStyle: 'medium'
-                }) : 'Unknown Time';
-
-                return `
-                    <div class="message-card" style="animation-delay: ${Math.min(index * 0.05, 0.5)}s;">
-                        <div class="card-header">
-                            <div class="card-meta">
-                                <span class="badge-id"><i class="fa-solid fa-fingerprint"></i> ${hasId}</span>
-                                ${item.ip ? `<span class="badge-ip"><i class="fa-solid fa-network-wired"></i> IP: ${escapeHtml(item.ip)}</span>` : ''}
-                                ${isPart ? `<span class="badge-part"><i class="fa-solid fa-scissors"></i> Split Part</span>` : ''}
-                            </div>
-                            <div class="time-stamp">
-                                <i class="fa-regular fa-clock"></i> ${formattedTime}
-                            </div>
-                        </div>
-                        <div class="message-body">${escapeHtml(textContent)}</div>
-                        <div class="card-footer">
-                            <button class="copy-btn" onclick="copyText('${escapeJs(textContent)}')">
-                                <i class="fa-regular fa-copy"></i> Copy Text
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        searchInput.addEventListener('input', () => {
-            renderMessages(loadedMessages);
-        });
-
-        document.getElementById('refreshBtn').addEventListener('click', () => {
-            fetchMessages();
-            showToast("Refreshed vault messages");
-        });
-
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-            sessionStorage.removeItem('admin_key');
-            localStorage.removeItem('admin_key');
-            adminKey = '';
-            adminKeyInput.value = '';
-            authOverlay.style.opacity = '1';
-            authOverlay.style.visibility = 'visible';
-            showToast("Vault locked");
-        });
-
-        document.getElementById('configApiBtn').addEventListener('click', () => {
-            const newUrl = prompt("Enter backend API Base URL:", apiBaseUrl);
-            if (newUrl !== null && newUrl.trim() !== "") {
-                apiBaseUrl = newUrl.trim().replace(/\/$/, "");
-                localStorage.setItem('api_base_url', apiBaseUrl);
-                fetchMessages();
-                showToast("API Base URL updated!");
-            }
-        });
-
-        function copyText(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                showToast("Copied to clipboard!");
-            });
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastText').textContent = msg;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        function escapeJs(str) {
-            return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n');
-        }
-
-        function formatRelativeTime(date) {
-            const diff = Math.floor((new Date() - date) / 1000);
-            if (diff < 60) return `${diff}s ago`;
-            if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-            if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-            return `${Math.floor(diff / 86400)}d ago`;
-        }
-    </script>
+    <script src="/confess/config.js"></script>
+    <script src="/messages/admin.js"></script>
 </body>
 
 </html>
