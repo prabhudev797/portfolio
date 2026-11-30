@@ -35,6 +35,8 @@ of drafts and originals.
 | `ambeee/` | Separate app, not part of the build |
 
 The confession pages are offline. Their code is on the `archive/confession` branch.
+The host keeps serving deleted files, so the build writes a "Page not found" page at both addresses. To take any page
+down, overwrite it in the same way (see the end of `tools/build.mjs`); deleting it is not enough.
 
 Do not edit `index.html`, `404.html`, `sitemap.xml`, `styles.min.css`, `script.min.js` or the pages in `blog/`: the build
 writes them again. Run `npm test` in `tools/` for the tests.
