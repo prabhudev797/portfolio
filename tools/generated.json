@@ -1,20 +1,38 @@
-[
- "404.html",
- "blog/archive/index.html",
- "blog/blog.css",
- "blog/feed.xml",
- "blog/index.html",
- "blog/remind/index.html",
- "blog/search.js",
- "blog/search.json",
- "blog/tags/frappe/index.html",
- "blog/tags/index.html",
- "blog/tags/projects/index.html",
- "blog/tags/react/index.html",
- "confess/index.html",
- "index.html",
- "messages/index.html",
- "script.min.js",
- "sitemap.xml",
- "styles.min.css"
-]
+{
+ "files": [
+  "404.html",
+  "blog/archive/index.html",
+  "blog/blog.css",
+  "blog/feed.xml",
+  "blog/index.html",
+  "blog/remind/index.html",
+  "blog/search.js",
+  "blog/search.json",
+  "blog/tags/frappe/index.html",
+  "blog/tags/index.html",
+  "blog/tags/projects/index.html",
+  "blog/tags/react/index.html",
+  "confess/index.html",
+  "index.html",
+  "messages/index.html",
+  "script.min.js",
+  "sitemap.xml",
+  "styles.min.css"
+ ],
+ "images": [
+  "blog/remind/img/add.webp",
+  "blog/remind/img/calendar.webp",
+  "blog/remind/img/detail.webp",
+  "blog/remind/img/home.webp",
+  "blog/remind/img/locked.webp",
+  "blog/remind/img/og.png"
+ ],
+ "sources": [
+  "content/blog/remind/index.html"
+ ],
+ "retired": {
+  "files": [],
+  "images": [],
+  "sources": []
+ }
+}

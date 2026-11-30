@@ -35,8 +35,13 @@ of drafts and originals.
 | `ambeee/` | Separate app, not part of the build |
 
 The confession pages are offline. Their code is on the `archive/confession` branch.
-The host keeps serving deleted files, so the build writes a "Page not found" page at both addresses. To take any page
-down, overwrite it in the same way (see the end of `tools/build.mjs`); deleting it is not enough.
 
-Do not edit `index.html`, `404.html`, `sitemap.xml`, `styles.min.css`, `script.min.js` or the pages in `blog/`: the build
-writes them again. Run `npm test` in `tools/` for the tests.
+## Take a post or photo down
+
+Delete the post's folder in `content/blog/` (or set `draft: true`, or remove one photo from the text), then build, commit
+and push. The host keeps serving deleted files, so the build overwrites the old page with "Page not found", the photos with
+an empty image, and a deleted source file with a stub. Keep those files and `tools/generated.json`.
+
+To publish that post again, replace the stub and put the photos back (originals in `photos/`, or the old files from git).
+
+**The git history of this public repository still has everything that was ever pushed.**

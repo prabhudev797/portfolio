@@ -96,10 +96,8 @@
   onScroll();
   top.addEventListener('click', () => scrollTo({ top: 0 })); // smooth unless reduced motion (CSS)
 
-  // Analytics loads only after the visitor allows it.
-  const banner = $('#consent');
-  function startAnalytics() {
-    if (window.gtag) return;
+  // Analytics, except for visitors who said "No thanks" while the site still asked.
+  if (store.get('analytics') !== 'no') {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
@@ -109,25 +107,6 @@
     s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
     document.head.append(s);
   }
-  const choice = store.get('analytics');
-  if (choice === 'yes') startAnalytics();
-  banner.hidden = choice === 'yes' || choice === 'no';
-  banner.addEventListener('click', (e) => {
-    const pick = e.target.dataset.consent;
-    if (!pick) return;
-    store.set('analytics', pick);
-    banner.hidden = true;
-    window[`ga-disable-${gaId}`] = pick === 'no';
-    if (pick === 'yes') startAnalytics();
-    else {
-      for (const c of document.cookie.split(';')) {
-        const name = c.split('=')[0].trim();
-        if (!name.startsWith('_ga')) continue;
-        for (const d of ['', `;domain=.${location.hostname}`]) document.cookie = `${name}=;max-age=0;path=/${d}`;
-      }
-    }
-  });
-  $('#cookieSettings').addEventListener('click', () => { banner.hidden = false; banner.querySelector('button').focus(); });
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-event]');
     if (el && window.gtag) window.gtag('event', el.dataset.event, { event_category: el.dataset.category, event_label: el.dataset.label });
