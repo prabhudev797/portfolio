@@ -5,8 +5,7 @@ export const url = (path) => SITE + encodeURI(path);
 export const tagPath = (t) => `/blog/tags/${slugify(t)}/`;
 
 // Runs before the first paint, so the page never flashes the wrong theme.
-const THEME = `(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}`
-  + `if(s?s==='light':matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.classList.add('light')})();`;
+const THEME = `(function(d){d.classList.add('js');try{if(localStorage.getItem('pd-theme')==='dark')d.classList.add('dark')}catch(e){}})(document.documentElement);`;
 
 const RESUME = 'https://drive.google.com/uc?export=download&amp;id=1e-A015jrVGNRT_KDL4ceqRzWcbwyg6oz';
 
@@ -15,18 +14,17 @@ const header = () => `<a class="skip" href="#main">Skip to content</a>
         <div class="container nav">
             <a class="brand" href="/" aria-label="Home">
                 <span class="logo" aria-hidden="true">PD</span>
-                <span>Portfolio</span>
+                <span>Prabhudev Desai</span>
             </a>
             <div class="nav-tools">
                 <button class="btn icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">🌙</button>
                 <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
             </div>
             <nav class="links" id="menu" aria-label="Primary">
-                <a class="ghost" href="/#experience">Experience</a>
+                <a class="ghost" href="/#experience">My story</a>
                 <a class="ghost" href="/#projects">Projects</a>
-                <a class="ghost" href="/blog/">Blog</a>
                 <a class="ghost" href="/#skills">Skills</a>
-                <a class="ghost" href="/#education">Education</a>
+                <a class="ghost" href="/blog/">Blog</a>
                 <a class="ghost" href="/#contact">Contact</a>
                 <a class="btn brand-btn" href="${RESUME}" data-event="resume_download" data-category="Resume" data-label="Portfolio Website">Download Résumé</a>
             </nav>
@@ -74,10 +72,11 @@ export function page(o, assets) {
     `<link rel="alternate" type="application/rss+xml" title="${AUTHOR}: blog" href="/blog/feed.xml" />`,
     '<link rel="preconnect" href="https://fonts.googleapis.com" />',
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
-    '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />',
+    '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet" />',
     `<link rel="stylesheet" href="/styles.min.css?v=${assets.site}" />`,
     o.blog && `<link rel="stylesheet" href="/blog/blog.css?v=${assets.blog}" />`,
-    '<meta name="color-scheme" content="dark light" />',
+    o.home && `<link rel="stylesheet" href="/home.min.css?v=${assets.homeCss}" />`,
+    '<meta name="color-scheme" content="light dark" />',
     `<script>${THEME}</script>`,
     o.jsonLd && `<script type="application/ld+json">${jsonForScript(o.jsonLd)}</script>`,
   ].filter(Boolean).map((l) => `    ${l}`).join('\n');
@@ -102,7 +101,7 @@ ${o.main}
     ${footer()}
 
     <script src="/script.min.js?v=${assets.js}" data-ga="${GA_ID}" defer></script>
-${o.blogList ? `    <script src="/blog/search.js?v=${assets.search}" defer></script>\n` : ''}</body>
+${o.blogList ? `    <script src="/blog/search.js?v=${assets.search}" defer></script>\n` : ''}${o.home ? `    <script src="/home.min.js?v=${assets.homeJs}" defer></script>\n` : ''}</body>
 
 </html>
 `;

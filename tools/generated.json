@@ -13,6 +13,8 @@
   "blog/tags/projects/index.html",
   "blog/tags/react/index.html",
   "confess/index.html",
+  "home.min.css",
+  "home.min.js",
   "index.html",
   "messages/index.html",
   "script.min.js",

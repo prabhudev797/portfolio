@@ -32,6 +32,8 @@ async function asset(src, out, loader) {
 const assets = {
   site: await asset('src/site.css', 'styles.min.css', 'css'),
   blog: await asset('src/blog.css', 'blog/blog.css', 'css'),
+  homeCss: await asset('src/home.css', 'home.min.css', 'css'),
+  homeJs: await asset('src/home.js', 'home.min.js', 'js'),
   js: await asset('src/site.js', 'script.min.js', 'js'),
   search: await asset('src/search.js', 'blog/search.js', 'js'),
 };
@@ -271,7 +273,7 @@ ${maps.map(([p, d]) => `  <url><loc>${url(p)}</loc>${d ? `<lastmod>${d}</lastmod
 
 const home = read('src/home.html');
 const latest = posts.length ? `<section id="latest" aria-labelledby="latest-title">
-    <div class="section-title"><div class="bar"></div><h2 id="latest-title">From the blog</h2></div>
+    <h2 id="latest-title">The story continues on the blog</h2>
     <div class="post-list three">${posts.slice(0, 3).map((p) => card(p, 3)).join('\n')}</div>
     <p><a class="btn" href="/blog/">All posts →</a></p>
 </section>` : '';
@@ -280,15 +282,14 @@ emit('index.html', page({
   ogTitle: 'Prabhudev Desai — ERPNext & Frappe Developer',
   description: 'Portfolio of Prabhudev Desai — Full Stack Developer specializing in ERPNext, Frappe, HRMS, and custom ERPNext solutions. Freelance developer delivering scalable ERPNext and Frappe customizations.',
   ogDescription: 'ERPNext & Frappe developer portfolio. Freelance HRMS and ERPNext customization solutions. Explore projects, resume, and contact info.',
-  path: '/', blog: true,
+  path: '/', blog: true, home: true,
   jsonLd: {
     '@context': 'https://schema.org', '@type': 'Person', name: AUTHOR, url: `${SITE}/`, jobTitle: 'Full Stack Developer',
     knowsAbout: ['ERPNext', 'Frappe', 'HRMS', 'ERPNext Customization', 'Java', 'Node.js', 'React'],
     address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
     sameAs: ['https://www.linkedin.com/in/prabhudev797', 'https://github.com/prabhudev797', 'https://leetcode.com/u/prabhudev797/'],
   },
-  main: home.replace('{{latestPosts}}', () => latest)
-    .replace('{{projectCount}}', () => String(home.match(/<article class="project">/g).length)),
+  main: home.replace('{{latestPosts}}', () => latest),
 }, assets));
 
 const notFound = page({

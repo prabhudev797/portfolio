@@ -7,21 +7,18 @@
   };
   const gaId = document.currentScript.dataset.ga;
 
-  // Theme: follow the system until the visitor picks one.
+  // Theme: light purple, unless the visitor picks dark. (The old "theme" key was saved without a choice, so it is not used.)
   const themeBtn = $('#themeBtn');
-  const system = matchMedia('(prefers-color-scheme: light)');
   const setTheme = (light) => {
-    root.classList.toggle('light', light);
+    root.classList.toggle('dark', !light);
     themeBtn.textContent = light ? '🌞' : '🌙';
   };
-  const saved = store.get('theme');
-  setTheme(saved ? saved === 'light' : system.matches);
+  setTheme(!root.classList.contains('dark'));
   themeBtn.addEventListener('click', () => {
-    const light = !root.classList.contains('light');
+    const light = root.classList.contains('dark');
     setTheme(light);
-    store.set('theme', light ? 'light' : 'dark');
+    store.set('pd-theme', light ? 'light' : 'dark');
   });
-  system.addEventListener?.('change', (e) => { if (!store.get('theme')) setTheme(e.matches); });
 
   // Mobile menu
   const nav = $('.nav');
