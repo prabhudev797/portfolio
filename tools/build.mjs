@@ -269,11 +269,14 @@ emit('index.html', page({
     .replace('{{projectCount}}', () => String(home.match(/<article class="project">/g).length)),
 }, assets));
 
-emit('404.html', page({
+const notFound = page({
   title: `Page not found | ${AUTHOR}`, description: 'This page does not exist.', path: '/404.html', noindex: true,
   main: `<section class="not-found"><h1>Page not found</h1><p class="muted">The link may be old, or the page has moved.</p>
 <p><a class="btn brand-btn" href="/">Home</a> <a class="btn" href="/blog/">Blog</a></p></section>`,
-}, assets));
+}, assets);
+emit('404.html', notFound);
+// The host keeps serving deleted files from older deploys, so pages taken down must be overwritten.
+for (const p of ['/confess/', '/messages/']) emitPage(p, notFound);
 
 // ---- Write ----------------------------------------------------------------
 // Everything above must succeed before a single file changes.

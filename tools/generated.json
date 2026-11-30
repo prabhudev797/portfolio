@@ -11,7 +11,9 @@
  "blog/tags/index.html",
  "blog/tags/projects/index.html",
  "blog/tags/react/index.html",
+ "confess/index.html",
  "index.html",
+ "messages/index.html",
  "script.min.js",
  "sitemap.xml",
  "styles.min.css"
