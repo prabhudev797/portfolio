@@ -27,7 +27,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.min.css?v=84533bab6e" />
     <link rel="stylesheet" href="/blog/blog.css?v=9a0ba33c35" />
-    <link rel="stylesheet" href="/home.min.css?v=28445e1084" />
+    <link rel="stylesheet" href="/home.min.css?v=a03b2819a5" />
     <meta name="color-scheme" content="light dark" />
     <script>(function(d){d.classList.add('js');try{if(localStorage.getItem('pd-theme')==='dark')d.classList.add('dark')}catch(e){}})(document.documentElement);</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Prabhudev Desai","url":"https://prabhudev797.in/","jobTitle":"Full Stack Developer","knowsAbout":["ERPNext","Frappe","HRMS","ERPNext Customization","Java","Node.js","React"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/prabhudev797","https://github.com/prabhudev797","https://leetcode.com/u/prabhudev797/"]}</script>
@@ -48,6 +48,7 @@
             <nav class="links" id="menu" aria-label="Primary">
                 <a class="ghost" href="/#experience">My story</a>
                 <a class="ghost" href="/#projects">Projects</a>
+                <a class="ghost" href="/#life">Photos</a>
                 <a class="ghost" href="/#skills">Skills</a>
                 <a class="ghost" href="/blog/">Blog</a>
                 <a class="ghost" href="/#contact">Contact</a>
@@ -205,6 +206,31 @@
     </div>
 </section>
 
+<section class="life" id="life" aria-labelledby="life-t">
+    <h2 id="life-t">And when I close the laptop, I keep walking.</h2>
+    <p class="life-intro">Hills, temples, trains and the sea. Open a photo and come along.</p>
+    <div class="shots-wall">
+        <a class="shot" href="/photos/balcony-l.webp"><img src="/photos/balcony-s.webp" width="640" height="1138" loading="lazy" decoding="async" style="object-position: 50% 20%" alt="Smiling on a wooden balcony with a garden behind" /><span><b>Among the trees</b> December 2025</span></a>
+        <a class="shot" href="/photos/sea-rocks-l.webp"><img src="/photos/sea-rocks-s.webp" width="640" height="1138" loading="lazy" decoding="async" style="object-position: 55% 60%" alt="Standing on rocks and looking out at the sea" /><span><b>By the sea</b> March 2026</span></a>
+        <a class="shot wide" href="/photos/shivagange-arms-l.webp"><img src="/photos/shivagange-arms-s.webp" width="1100" height="825" loading="lazy" decoding="async" style="object-position: 50% 45%" alt="Arms wide open on a rock above the plains" /><span><b>Shivagange</b> August 2026</span></a>
+        <a class="shot" href="/photos/shivagange-selfie-l.webp"><img src="/photos/shivagange-selfie-s.webp" width="640" height="853" loading="lazy" decoding="async" style="object-position: 50% 60%" alt="Selfie on a cloudy hilltop" /><span><b>Shivagange</b> August 2026</span></a>
+        <a class="shot" href="/photos/train-l.webp"><img src="/photos/train-s.webp" width="640" height="853" loading="lazy" decoding="async" style="object-position: 70% 40%" alt="Looking out of a train window with headphones on" /><span><b>A train near Jejuri</b> August 2026</span></a>
+        <a class="shot" href="/photos/kalsubai-l.webp"><img src="/photos/kalsubai-s.webp" width="640" height="923" loading="lazy" decoding="async" style="object-position: 45% 60%" alt="Looking over a green valley under heavy clouds" /><span><b>Kalsubai trek</b> August 2026</span></a>
+        <a class="shot" href="/photos/sunrise-l.webp"><img src="/photos/sunrise-s.webp" width="640" height="853" loading="lazy" decoding="async" style="object-position: 50% 60%" alt="Silhouette with both arms up against a low sun over the hills" /><span><b>Chikmagalur district</b> September 2026</span></a>
+        <a class="shot" href="/photos/hills-l.webp"><img src="/photos/hills-s.webp" width="640" height="853" loading="lazy" decoding="async" style="object-position: 45% 80%" alt="Selfie in a yellow polo and sunglasses with hills behind" /><span><b>Chikmagalur district</b> September 2026</span></a>
+        <a class="shot" href="/photos/belur-gopuram-l.webp"><img src="/photos/belur-gopuram-s.webp" width="640" height="853" loading="lazy" decoding="async" style="object-position: 75% 60%" alt="Arms crossed in front of the temple gopuram" /><span><b>Chennakeshava Temple, Belur</b> September 2026</span></a>
+        <a class="shot" href="/photos/belur-steps-l.webp"><img src="/photos/belur-steps-s.webp" width="640" height="853" loading="lazy" decoding="async" style="object-position: 50% 50%" alt="Sitting on the temple steps between carved figures" /><span><b>Chennakeshava Temple, Belur</b> September 2026</span></a>
+        <a class="shot" href="/photos/halebidu-l.webp"><img src="/photos/halebidu-s.webp" width="640" height="853" loading="lazy" decoding="async" style="object-position: 50% 55%" alt="Leaning in a corner of carved stone walls" /><span><b>Hoysaleswara Temple, Halebidu</b> September 2026</span></a>
+    </div>
+    <dialog class="viewer" id="viewer" aria-label="Photo">
+        <img alt="" />
+        <p></p>
+        <button type="button" data-go="-1" aria-label="Previous photo">←</button>
+        <button type="button" data-go="1" aria-label="Next photo">→</button>
+        <button type="button" data-close aria-label="Close">×</button>
+    </dialog>
+</section>
+
 <section class="kit" id="skills" aria-labelledby="kit-t">
     <h2 id="kit-t">What I carry with me</h2>
     <dl>
@@ -273,7 +299,7 @@
     <div id="toasts" role="status" aria-live="polite"></div>
 
     <script src="/script.min.js?v=63aeed5e5d" data-ga="G-H59H2XR64Z" defer></script>
-    <script src="/home.min.js?v=702565ccc3" defer></script>
+    <script src="/home.min.js?v=295772f23a" defer></script>
 </body>
 
 </html>

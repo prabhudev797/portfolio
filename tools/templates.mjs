@@ -23,6 +23,7 @@ const header = () => `<a class="skip" href="#main">Skip to content</a>
             <nav class="links" id="menu" aria-label="Primary">
                 <a class="ghost" href="/#experience">My story</a>
                 <a class="ghost" href="/#projects">Projects</a>
+                <a class="ghost" href="/#life">Photos</a>
                 <a class="ghost" href="/#skills">Skills</a>
                 <a class="ghost" href="/blog/">Blog</a>
                 <a class="ghost" href="/#contact">Contact</a>

@@ -272,6 +272,11 @@ ${maps.map(([p, d]) => `  <url><loc>${url(p)}</loc>${d ? `<lastmod>${d}</lastmod
 `);
 
 const home = read('src/home.html');
+// Home page photos are tracked like blog photos, so a removed one is overwritten too.
+for (const [, f] of home.matchAll(/"\/(photos\/[^"]+)"/g)) {
+  if (!fs.existsSync(at(f)) || isBlank(f)) throw new Error(`src/home.html: ${f} is missing or was taken down`);
+  images.add(f);
+}
 const latest = posts.length ? `<section id="latest" aria-labelledby="latest-title">
     <h2 id="latest-title">The story continues on the blog</h2>
     <div class="post-list three">${posts.slice(0, 3).map((p) => card(p, 3)).join('\n')}</div>

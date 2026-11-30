@@ -70,4 +70,45 @@
     for (const e of es) if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
   }, { threshold: 0.6 });
   for (const s of stops) io.observe(s.querySelector('.stop-art'));
+
+  // Photo viewer. Without it, each photo is a plain link to the large file.
+  const viewer = document.getElementById('viewer');
+  if (viewer && viewer.showModal) {
+    const shots = [...document.querySelectorAll('.shot')];
+    const big = viewer.querySelector('img');
+    const text = viewer.querySelector('p');
+    let now = 0;
+    const show = (i) => {
+      now = (i + shots.length) % shots.length;
+      const label = shots[now].querySelector('span');
+      const place = label.querySelector('b').textContent;
+      big.src = shots[now].href;
+      big.alt = shots[now].querySelector('img').alt;
+      text.textContent = `${place}, ${label.lastChild.textContent.trim()} (${now + 1} of ${shots.length})`;
+    };
+    shots.forEach((a, i) => a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      show(i);
+      viewer.showModal();
+    }));
+    viewer.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b && b.dataset.go) show(now + Number(b.dataset.go));
+      else if (b) viewer.close();
+    });
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(now - 1);
+      if (e.key === 'ArrowRight') show(now + 1);
+    });
+    let startX = null;
+    viewer.addEventListener('touchstart', (e) => { startX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    viewer.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(now + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+    viewer.addEventListener('close', () => { big.removeAttribute('src'); shots[now].focus(); });
+  }
 })();
