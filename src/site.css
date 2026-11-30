@@ -1,26 +1,32 @@
 :root {
-    --bg: #0b0c10;
-    --panel: #111318;
-    --text: #e8eaf0;
-    --muted: #9aa1ad;
-    --brand: #6cf;
-    --brand-2: #8af5b6;
-    --card: #141721;
-    --chip: #1b2130;
-    --border: #222836;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --bg: #f3edff;
+    --panel: #fffdff;
+    --text: #21133d;
+    --muted: #5f5279;
+    --brand: #6531d6;
+    --brand-2: #b99aff;
+    --card: #fffdff;
+    --chip: #e8dcff;
+    --border: #dccbfb;
+    --lilac: #d9c5ff;
+    --pop: #ffc23d;
+    --on-brand: #ffffff;
+    --shadow: 0 10px 30px rgba(76, 38, 150, 0.10);
 }
-:root.light {
-    --bg: #f7f8fb;
-    --panel: #ffffff;
-    --text: #12151c;
-    --muted: #5c6574;
-    --brand: #0b74ff;
-    --brand-2: #13b980;
-    --card: #ffffff;
-    --chip: #eef2f7;
-    --border: #e8edf4;
-    --shadow: 0 8px 24px rgba(2, 8, 20, 0.08);
+:root.dark {
+    --bg: #171027;
+    --panel: #211738;
+    --text: #f1eaff;
+    --muted: #b7a8d6;
+    --brand: #c3a5ff;
+    --brand-2: #8d62ec;
+    --card: #211738;
+    --chip: #2f2150;
+    --border: #3a2a60;
+    --lilac: #4a3480;
+    --pop: #ffc23d;
+    --on-brand: #1b0f35;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 /* Base Styles */
@@ -33,7 +39,8 @@ body {
 }
 body {
     margin: 0;
-    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto,
+    font-family:
+                    "Instrument Sans", system-ui, -apple-system, Segoe UI, Roboto,
         Ubuntu, "Helvetica Neue", Arial;
     background: var(--bg);
     color: var(--text);
@@ -344,8 +351,8 @@ footer {
 }
 
 /* Shared pieces */
-:root { color-scheme: dark; }
-:root.light { color-scheme: light; }
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 body { display: flex; flex-direction: column; min-height: 100dvh; height: auto; overflow-wrap: break-word; }
@@ -380,6 +387,13 @@ img { max-width: 100%; }
 }
 #goTopBtn svg { width: 44px; height: 44px; display: block; }
 #goTopBtn:hover { color: var(--brand); }
+
+h1, h2, h3, .brand, .hi { font-family: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif; }
+.brand-btn, .logo, .post .btn.primary { background: var(--brand); color: var(--on-brand); }
+.brand-btn:hover { text-decoration: none; }
+.nav .links .ghost { color: var(--text); font-weight: 500; }
+.nav .links .ghost:hover { color: var(--brand); text-decoration: none; }
+::selection { background: var(--pop); color: #21133d; }
 
 /* Responsive */
 @media (max-width: 1024px) {
