@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog | Prabhudev Desai</title>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H59H2XR64Z"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-H59H2XR64Z');
+    </script>
+
+    <meta name="description" content="Notes by Prabhudev Desai on the apps I build with Frappe, ERPNext and React." />
+    <meta name="author" content="Prabhudev Desai" />
+    <link rel="canonical" href="https://prabhudev797.in/blog/" />
+    <meta property="og:title" content="Blog | Prabhudev Desai" />
+    <meta property="og:description" content="Notes on the apps I build with Frappe, ERPNext and React." />
+    <meta property="og:url" content="https://prabhudev797.in/blog/" />
+    <meta property="og:image" content="https://prabhudev797.in/blog/remind/img/og.png" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.min.css" />
+    <link rel="stylesheet" href="/blog/blog.css" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) { }
+            var light = saved ? saved === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (light) document.documentElement.classList.add('light');
+        })();
+    </script>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <a class="brand" href="/" aria-label="Home">
+                <div class="logo" aria-hidden="true">PD</div>
+                <span>Portfolio</span>
+            </a>
+            <nav class="links" aria-label="Primary">
+                <a class="ghost" href="/#projects">Projects</a>
+                <a class="ghost" href="/blog/">Blog</a>
+                <a class="ghost" href="/#contact">Contact</a>
+                <button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="post">
+            <div class="section-title">
+                <div class="bar"></div>
+                <h1 style="font-size: 32px; margin: 0">Blog</h1>
+            </div>
+            <p class="muted">Notes on the apps I build.</p>
+            <div class="post-list">
+                <a class="post-card" href="/blog/remind/">
+                    <img src="/blog/remind/img/og.png" width="1200" height="630" loading="lazy"
+                        alt="Remind app screens" />
+                    <div>
+                        <h2>I built Remind: never miss a bill, renewal or birthday</h2>
+                        <p class="muted" style="margin: 0 0 8px">30 November 2026 · 8 min read</p>
+                        <p style="margin: 0">A free reminder app with email and phone reminders, family sharing and
+                            locked documents. What it does, how it is built, and five things I learned.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-row">
+                <div>© 2026 Prabhudev A Desai</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('themeBtn');
+            var root = document.documentElement;
+            function show() { btn.textContent = root.classList.contains('light') ? '🌞' : '🌙'; }
+            show();
+            btn.addEventListener('click', function () {
+                var light = !root.classList.contains('light');
+                root.classList.toggle('light', light);
+                try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) { }
+                show();
+            });
+        })();
+    </script>
+</body>
+
+</html>
