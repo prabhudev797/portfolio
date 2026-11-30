@@ -25,7 +25,7 @@ const emitPage = (p, html) => emit(`${p.slice(1)}index.html`, html);
 
 // ---- CSS and JS -----------------------------------------------------------
 async function asset(src, out, loader) {
-  const { code } = await transform(read(src), { loader, minify: true, target: ['es2020', 'safari14'] });
+  const { code } = await transform(read(src), { loader, minify: true, target: ['es2020', 'safari14.1'] });
   emit(out, code);
   return createHash('sha256').update(code).digest('hex').slice(0, 10);
 }

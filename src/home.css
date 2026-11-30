@@ -10,14 +10,25 @@ main > section > h2, .stop h2, .turn h2 { font-size: clamp(1.9rem, 4.2vw, 3rem);
 .lede { font-size: clamp(1.05rem, 1.7vw, 1.25rem); max-width: 34em; margin: 0 0 30px; color: var(--muted); }
 .hello-go, .stop-go { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .btn.big { padding: 13px 24px; font-size: 1.05rem; font-weight: 600; border-radius: 999px; }
-.hello-art { position: relative; max-width: 480px; width: 100%; justify-self: end; }
+.hello-art { position: relative; max-width: 580px; width: 100%; justify-self: end; }
 .hello-art svg { display: block; width: 100%; overflow: visible; }
 .spin { transform-box: fill-box; transform-origin: center; }
 .gear-a { fill: var(--lilac); }
+
+.gear-room { fill: #b99aff; }
 .gear-b { fill: var(--pop); }
 .gear-hole { fill: var(--bg); }
-.braces { font: 700 120px/1 "Bricolage Grotesque", sans-serif; fill: var(--brand); text-anchor: middle; dominant-baseline: central; }
-.hello-art .gear-small { position: absolute; width: 38%; left: -13%; bottom: -13%; }
+.braces { font: 700 190px/1 "Bricolage Grotesque", sans-serif; fill: var(--brand); text-anchor: middle; dominant-baseline: central; }
+.hello-art .gear-small { position: absolute; width: 32%; left: -2%; bottom: -14%; }
+
+.say path { fill: #21133d; }
+.dark .say path { fill: #ffc23d; }
+.say text { font: 700 34px/1 "Bricolage Grotesque", sans-serif; fill: #ffc23d; text-anchor: middle; dominant-baseline: central; }
+.dark .say text { fill: #21133d; }
+@media (prefers-reduced-motion: no-preference) {
+  .say { transform-box: fill-box; transform-origin: 15% 100%; animation: say .5s cubic-bezier(.2, 1.6, .4, 1) .7s backwards; }
+}
+@keyframes say { from { transform: scale(0); } }
 
 /* The road */
 .walk { position: relative; }
@@ -119,8 +130,8 @@ html:not(.js) .road { display: none; }
 #contactForm .btn { justify-self: start; }
 
 @media (max-width: 860px) {
-  .hello { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 44px; padding-bottom: 88px; }
-  .hello-art { width: min(62vw, 270px); justify-self: end; margin-right: 8px; }
+  .hello { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 36px; padding: 20px 0 72px; }
+  .hello-art { width: min(84%, 340px); justify-self: center; order: -1; margin-bottom: 12px; }
   .stop { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-left: 46px; margin-bottom: 96px; }
   .stop:nth-of-type(even) .stop-text { order: 0; }
   .stop-art { min-height: 250px; padding: 22px; border-radius: 26px; }

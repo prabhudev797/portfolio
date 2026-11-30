@@ -58,11 +58,45 @@
     if (!still.matches) for (const g of spins) g.style.transform = `rotate(${scrollY * g.dataset.spin}deg)`;
   }
 
+  // The eyes follow the mouse. Without one, they look at the middle of the screen, so down as the page scrolls.
+  const irises = [...document.querySelectorAll('.iris')];
+  const parts = [['.iris', 2], ['.glint', -5], ['.turn-slow', 0.3]] // eyes behind the lenses, the shine on them, the whole portrait
+    .flatMap(([q, k]) => [...document.querySelectorAll(q)].map((el) => [el, k]));
+  const art = document.querySelector('.hello-art');
+  const eye = { x: 0, y: 0, toX: 0, toY: 0 };
+  let mouse = null;
+  let looking = false;
+  function look() {
+    if (still.matches || !irises.length) return;
+    const r = art.getBoundingClientRect();
+    if (r.bottom < 0) return;
+    const target = mouse || (scrollY > 8 ? { x: innerWidth / 2, y: innerHeight / 2 } : null);
+    const dx = target ? target.x - (r.left + r.width * 0.53) : 0;
+    const dy = target ? target.y - (r.top + r.height * 0.5) : 0;
+    const far = Math.hypot(dx, dy) + r.width * 0.35;
+    eye.toX = target ? (dx / far) * 8 : 0;
+    eye.toY = target ? (dy / far) * 5 : 0;
+    if (!looking) { looking = true; requestAnimationFrame(move); }
+  }
+  function move() {
+    eye.x += (eye.toX - eye.x) * 0.16;
+    eye.y += (eye.toY - eye.y) * 0.16;
+    for (const [el, k] of parts) el.setAttribute('transform', `translate(${(eye.x * k).toFixed(2)} ${(eye.y * k).toFixed(2)})`);
+    looking = Math.abs(eye.toX - eye.x) + Math.abs(eye.toY - eye.y) > 0.03;
+    if (looking) requestAnimationFrame(move);
+  }
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mouse = { x: e.clientX, y: e.clientY };
+    look();
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { mouse = null; look(); });
+
   let queued = false;
   addEventListener('scroll', () => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; draw(); });
+    requestAnimationFrame(() => { queued = false; draw(); look(); });
   }, { passive: true });
   new ResizeObserver(build).observe(walk);
 
