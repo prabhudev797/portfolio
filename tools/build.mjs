@@ -18,6 +18,8 @@ const at = (...p) => path.join(ROOT, ...p);
 const read = (p) => fs.readFileSync(at(p), 'utf8');
 const MANIFEST = 'tools/generated.json';
 const output = new Map();
+const images = new Set(); // every blog image a published post uses
+const sources = new Set(); // the source file of every published post
 const emit = (file, text) => output.set(file, text);
 const emitPage = (p, html) => emit(`${p.slice(1)}index.html`, html);
 
@@ -34,6 +36,14 @@ const assets = {
   search: await asset('src/search.js', 'blog/search.js', 'js'),
 };
 
+// ---- Taking things down ---------------------------------------------------
+// The host keeps serving deleted files, so whatever is taken down gets overwritten.
+const BLANK_MAX = 600; // bytes; a 1x1 image is smaller, a real photo never is
+const isBlank = (f) => fs.statSync(at(f)).size <= BLANK_MAX;
+const blank = (f) => sharp({ create: { width: 1, height: 1, channels: 3, background: '#808080' } })
+  .toFormat({ '.webp': 'webp', '.png': 'png', '.gif': 'gif' }[path.extname(f).toLowerCase()] || 'jpeg').toBuffer();
+const STUB = '---\nremoved: true\n---\nThis post was removed.\n';
+
 // ---- Photos ---------------------------------------------------------------
 // Originals live in content/blog/<slug>/photos/ and stay out of git. The published copies are
 // resized WebP files; sharp leaves out EXIF data, so the GPS position of a photo is not published.
@@ -43,7 +53,7 @@ async function photo(slug, ref) {
   const dir = `blog/${slug}/img`;
   const original = at('content/blog', slug, ref);
   const files = { small: `${dir}/${name}-800.webp`, large: `${dir}/${name}-1600.webp`, og: `${dir}/${name}-og.jpg` };
-  const stale = Object.values(files).some((f) => !fs.existsSync(at(f)))
+  const stale = Object.values(files).some((f) => !fs.existsSync(at(f)) || isBlank(f))
     || (fs.existsSync(original) && fs.statSync(original).mtimeMs > fs.statSync(at(files.large)).mtimeMs);
   if (stale) {
     if (!fs.existsSync(original)) throw new Error(`${slug}: photo "${ref}" was not found`);
@@ -75,6 +85,7 @@ async function loadPost(slug) {
   if (RESERVED.has(slug) || slug !== slugify(slug)) throw new Error(`content/blog/${slug}: not a usable folder name`);
   const file = ['index.md', 'index.html'].map((f) => `content/blog/${slug}/${f}`).find((f) => fs.existsSync(at(f)));
   if (!file) throw new Error(`content/blog/${slug}: index.md is missing`);
+  if (/^---\r?\nremoved: true\r?\n/.test(read(file))) return null; // stub of a deleted post
   const { data, body } = parsePost(read(file), file);
   if (data.draft === 'true') return null;
 
@@ -108,6 +119,17 @@ async function loadPost(slug) {
     cover = `/blog/${slug}/${data.cover}`;
     if (!fs.existsSync(at(cover.slice(1)))) throw new Error(`${file}: cover ${cover} does not exist`);
   }
+  const used = [...html.matchAll(/(?:src|href)="\/(blog\/[^"?#]+\/img\/[^"?#]+)"/g), ...html.matchAll(/\/(blog\/[^\s"]+\/img\/\S+) \d+w/g)]
+    .map((m) => decodeURI(m[1]));
+  if (cover) used.push(cover.slice(1));
+  // A photo on the page has an "og" copy as well.
+  for (const f of used) if (f.endsWith('-1600.webp')) used.push(f.replace(/-1600\.webp$/, '-og.jpg'));
+  for (const f of used) {
+    if (!fs.existsSync(at(f))) continue;
+    if (isBlank(f)) throw new Error(`${file}: ${f} was emptied when it was taken down. Restore it from git, or put the original back in photos/`);
+    images.add(f);
+  }
+  sources.add(file);
   const tags = [];
   for (const t of data.tags || []) {
     if (!slugify(t)) throw new Error(`${file}: tag "${t}" has no letters or digits`);
@@ -275,21 +297,28 @@ const notFound = page({
 <p><a class="btn brand-btn" href="/">Home</a> <a class="btn" href="/blog/">Blog</a></p></section>`,
 }, assets);
 emit('404.html', notFound);
-// The host keeps serving deleted files from older deploys, so pages taken down must be overwritten.
 for (const p of ['/confess/', '/messages/']) emitPage(p, notFound);
 
 // ---- Write ----------------------------------------------------------------
-// Everything above must succeed before a single file changes.
-const before = fs.existsSync(at(MANIFEST)) ? JSON.parse(read(MANIFEST)) : [];
-for (const [file, text] of output) {
+// Everything above must succeed before a generated page changes.
+const old = fs.existsSync(at(MANIFEST)) ? JSON.parse(read(MANIFEST)) : {};
+const now = { files: new Set(output.keys()), images, sources };
+const retired = {};
+for (const kind of ['files', 'images', 'sources']) {
+  retired[kind] = [...new Set([...(old[kind] || []), ...(old.retired?.[kind] || [])])]
+    .filter((f) => !now[kind].has(f)).sort();
+}
+const put = (file, data) => {
   fs.mkdirSync(path.dirname(at(file)), { recursive: true });
-  fs.writeFileSync(at(file), text);
-}
-for (const file of before) {
-  if (output.has(file) || !fs.existsSync(at(file))) continue;
-  fs.rmSync(at(file));
-  const dir = path.dirname(at(file));
-  if (fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
-}
-fs.writeFileSync(at(MANIFEST), `${JSON.stringify([...output.keys()].sort(), null, 1)}\n`);
-console.log(`Built ${posts.length} post(s), ${tagList.length} tag(s), ${output.size} files.`);
+  fs.writeFileSync(at(file), data);
+};
+for (const [file, text] of output) put(file, text);
+for (const file of retired.files) put(file, file.endsWith('.html') ? notFound : '');
+for (const file of retired.images) if (!fs.existsSync(at(file)) || !isBlank(file)) put(file, await blank(file));
+// A draft keeps its source; a deleted post gets a stub in its place.
+for (const file of retired.sources) if (!fs.existsSync(at(file))) put(file, STUB);
+put(MANIFEST, `${JSON.stringify({
+  files: [...now.files].sort(), images: [...images].sort(), sources: [...sources].sort(), retired,
+}, null, 1)}\n`);
+const down = retired.files.length + retired.images.length + retired.sources.length;
+console.log(`Built ${posts.length} post(s), ${tagList.length} tag(s), ${output.size} files. Taken down: ${down}.`);

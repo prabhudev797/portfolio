@@ -41,7 +41,6 @@ const footer = () => `<footer>
                 <div class="footer-links">
                     <a href="/blog/">Blog</a>
                     <a href="/blog/feed.xml">RSS</a>
-                    <button type="button" class="link-btn" id="cookieSettings">Cookie settings</button>
                 </div>
             </div>
         </div>
@@ -50,12 +49,7 @@ const footer = () => `<footer>
     <button id="goTopBtn" type="button" aria-label="Go to top" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 13 4-4 4 4"/></svg>
     </button>
-    <div id="toasts" role="status" aria-live="polite"></div>
-    <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
-        <p>May I use Google Analytics cookies to see which pages are read?</p>
-        <div><button class="btn" type="button" data-consent="no">No thanks</button>
-        <button class="btn brand-btn" type="button" data-consent="yes">Allow</button></div>
-    </div>`;
+    <div id="toasts" role="status" aria-live="polite"></div>`;
 
 export function page(o, assets) {
   const image = url(o.image || '/assets/og-image.png');
