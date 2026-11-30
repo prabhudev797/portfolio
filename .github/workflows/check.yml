@@ -1,0 +1,25 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: tools
+      - run: npm test
+        working-directory: tools
+      - run: npm run build
+        working-directory: tools
+      - name: The committed pages must match the sources
+        run: |
+          git add -A
+          git diff --cached --stat --exit-code

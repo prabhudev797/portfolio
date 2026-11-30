@@ -1,0 +1,4 @@
+node_modules/
+# Private: unfinished posts and original photos (they can hold GPS data). The build publishes resized copies.
+content/drafts/
+content/blog/*/photos/

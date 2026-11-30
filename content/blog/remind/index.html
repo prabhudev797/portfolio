@@ -1,0 +1,234 @@
+---
+title: "I built Remind: never miss a bill, renewal or birthday"
+date: 2026-11-30
+description: "Remind is a free reminder app for bills, EMIs, renewals, documents, birthdays and medicines, with email and phone reminders, family sharing and locked documents. How I built it with Frappe, React and a PWA."
+summary: "A free reminder app with email and phone reminders, family sharing and locked documents. What it does, how it is built, and five things I learned."
+tags: [Projects, Frappe, React]
+cover: img/og.png
+coverAlt: "Remind app screens"
+readingTime: 8
+---
+<p class="lead">
+    Electricity bill, credit card due date, home loan EMI, car insurance, PUC, passport and driving
+    licence expiry, a parent's birthday, a weekly medicine. Every family keeps these dates in someone's
+    head, in a WhatsApp chat, or nowhere. So I built <strong>Remind</strong>: a free app that reminds you
+    at the right time, on email and as a phone notification.
+</p>
+
+<div class="cta">
+    <a class="btn primary" href="https://remind.prabhudev797.in" target="_blank" rel="noopener" data-event="remind_open" data-category="Blog" data-label="Remind post top">Try
+        Remind, it's free →</a>
+    <a class="btn" href="https://remind.prabhudev797.in/guide" target="_blank" rel="noopener">How to
+        use it</a>
+</div>
+
+<div class="shots">
+    <figure><img src="img/home.webp" width="780" height="1688" loading="lazy"
+            alt="Remind home screen: upcoming reminders with a countdown of days" />
+        <figcaption>Every reminder shows the days left</figcaption>
+    </figure>
+    <figure><img src="img/detail.webp" width="780" height="1688" loading="lazy"
+            alt="A reminder for car insurance renewal: 2 days left, yearly, alerts 30, 7 and 1 day before" />
+        <figcaption>Early alerts: 30, 7 and 1 day before</figcaption>
+    </figure>
+    <figure><img src="img/locked.webp" width="780" height="1688" loading="lazy"
+            alt="A locked driving licence reminder: notes, amount and files open only after an unlock" />
+        <figcaption>Private documents stay locked</figcaption>
+    </figure>
+</div>
+
+<h2>Why Remind, and not a calendar or an alarm?</h2>
+<p>
+    A missed date is expensive: a late fee on the credit card, a lapsed insurance policy, a PUC fine, an
+    expired passport two weeks before a trip. The dates are known in advance, but they are spread over
+    the year and over many apps, so they still slip. Here is what I used before, and why it did not work:
+</p>
+<div class="table-wrap">
+    <table class="compare">
+        <thead>
+            <tr>
+                <th scope="col">What you need</th>
+                <th scope="col">Remind</th>
+                <th scope="col">Calendar</th>
+                <th scope="col">Phone alarm</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">A reminder days before</th>
+                <td class="yes">Ready-made: 30, 7 and 1 day before</td>
+                <td>Possible, set by hand for each event</td>
+                <td class="no">No</td>
+            </tr>
+            <tr>
+                <th scope="row">"Done" or "Snooze", and a second nudge if you forget</th>
+                <td class="yes">Done / Snooze, and one more reminder after 4 hours</td>
+                <td class="no">No, the alert just goes away</td>
+                <td>Snooze only</td>
+            </tr>
+            <tr>
+                <th scope="row">The next due date after you pay</th>
+                <td class="yes">Moves to the next date when you mark it done</td>
+                <td>Repeats, but does not know you paid</td>
+                <td>Repeats at the same time</td>
+            </tr>
+            <tr>
+                <th scope="row">Amount, notes and the document</th>
+                <td class="yes">Amount, notes, photo or PDF</td>
+                <td>Notes, files in some apps</td>
+                <td class="no">No</td>
+            </tr>
+            <tr>
+                <th scope="row">Private documents locked</th>
+                <td class="yes">PIN, fingerprint or Face ID</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+            </tr>
+            <tr>
+                <th scope="row">The whole family</th>
+                <td class="yes">Share one reminder; anyone can mark it done</td>
+                <td>Shared calendars, all or nothing</td>
+                <td class="no">One phone only</td>
+            </tr>
+            <tr>
+                <th scope="row">Made for bills, EMIs and renewals in India</th>
+                <td class="yes">19 ready-made reminders, English and Hinglish</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p>
+    Bank and biller apps do send reminders, but each one only for its own bill. To-do apps are built for
+    tasks, not for dates that come back every month or year with early alerts. Remind keeps all of these
+    dates, with their amounts and documents, in one place, for the whole family.
+</p>
+
+<h2>What Remind does</h2>
+<ul>
+    <li><strong>Ready-made reminders.</strong> Pick Electricity Bill, Loan EMI, Insurance Premium,
+        PUC Certificate, Passport Expiry, Birthday, Medicine and more. The repeat and the early
+        alerts are already set.</li>
+    <li><strong>Any repeat.</strong> Once, daily, weekly, monthly, yearly, or custom such as "every 6
+        months".</li>
+    <li><strong>Early alerts.</strong> For example 30, 7 and 1 day before a renewal, so there is time to
+        act.</li>
+    <li><strong>Email and phone notifications</strong> with <em>Done</em> and <em>Snooze</em> buttons.
+        No tap? Remind asks once more after 4 hours. A repeating reminder moves to its next date by itself.
+    </li>
+    <li><strong>A countdown of days</strong> on every reminder, red when it is late.</li>
+    <li><strong>Documents.</strong> Attach the bill, the policy or the licence (photo or PDF) to the
+        reminder, so it is at hand when you need it.</li>
+    <li><strong>Lock.</strong> Lock a reminder or only its files with a Remind PIN, fingerprint or Face ID.
+        Even someone who holds your unlocked phone cannot open them.</li>
+    <li><strong>Family sharing.</strong> Make a family, invite people by email, and share reminders. Anyone
+        can tap "Done".</li>
+    <li><strong>English and Hinglish</strong>, light and dark mode, and an app you can install on the home
+        screen.</li>
+    <li><strong>Sign in with Google</strong> or with a 6-digit email code. No passwords.</li>
+    <li><strong>Free, with no ads.</strong> Your data is not sold. You can download it or delete your
+        account at any time.</li>
+</ul>
+
+<div class="shots two">
+    <figure><img src="img/add.webp" width="780" height="1688" loading="lazy"
+            alt="Ready-made reminder templates: electricity bill, loan EMI, insurance premium and more" />
+        <figcaption>Start from a template</figcaption>
+    </figure>
+    <figure><img src="img/calendar.webp" width="780" height="1688" loading="lazy"
+            alt="Calendar view of reminders" />
+        <figcaption>See the month at a glance</figcaption>
+    </figure>
+</div>
+
+<h2>How it is built</h2>
+<p>Remind is one Frappe app with a React app inside it, served from the same domain:</p>
+<ul>
+    <li><strong>Backend:</strong> Frappe v15 (Python, MariaDB, Redis). A scheduled job runs every 5
+        minutes and sends what is due. Each message has a unique "send key", so a retry or a second
+        worker never sends it twice.</li>
+    <li><strong>Frontend:</strong> React 19, MUI, React Router, Redux Toolkit and i18next, built with Vite.
+    </li>
+    <li><strong>Phone notifications:</strong> an installable PWA with Web Push (VAPID). On iPhone it works
+        after "Add to Home Screen".</li>
+    <li><strong>Fingerprint and Face ID:</strong> WebAuthn passkeys. The fingerprint never leaves the
+        phone; the server keeps only a public key.</li>
+    <li><strong>Email:</strong> Brevo. <strong>Hosting:</strong> DigitalOcean, Bangalore.
+        <strong>Sign-in:</strong> Google OAuth and email codes.</li>
+</ul>
+<div class="stack">
+    <span class="tag">Frappe</span><span class="tag">Python</span><span class="tag">React</span>
+    <span class="tag">MUI</span><span class="tag">PWA</span><span class="tag">Web Push</span>
+    <span class="tag">WebAuthn</span><span class="tag">MariaDB</span><span class="tag">Redis</span>
+</div>
+
+<h2>Five things I learned</h2>
+
+<h3>1. A link in an email must never change data</h3>
+<p>
+    My first "Mark done" email button did the job on a simple GET request. Then I remembered that mail
+    scanners open every link in an email to check it. They would mark reminders done before the person
+    even read the email. Now the button opens a small page that shows the reminder, and the person
+    confirms there.
+</p>
+
+<h3>2. On Android, the phone answers before you do</h3>
+<p>
+    On Android 13 and newer, Chrome must first ask the phone whether <em>Chrome</em> may show
+    notifications. The website's own request ends while that dialog is still open, so the app thought
+    the person said no, and Chrome then kept the site blocked. I found it by watching my own phone. Now the
+    app waits for the answer, finishes by itself when the person allows it, and explains how to unblock
+    the site if needed.
+</p>
+
+<h3>3. A lock on the screen is not a lock</h3>
+<p>
+    Hiding a file in the interface is easy. The server must refuse it too. Every call that opens a locked
+    file, or edits or deletes a locked reminder, checks a fresh unlock (5 minutes, per session). The files
+    also belong to the system account, so their direct file address gives "403 Forbidden" even to the
+    owner. The only way in is through the checks.
+</p>
+
+<h3>4. An installed app has no back button</h3>
+<p>
+    A file that opened in a new window looked fine in the browser. In the installed app, that window had no
+    back button, and the phone's Back closed the whole app. Files now open in a full-screen viewer inside
+    the app, and Back closes only the viewer.
+</p>
+
+<h3>5. Ship less code with each update</h3>
+<p>
+    After each release, every phone downloaded the full app again, about 250 KB compressed. I moved React,
+    MUI and the other libraries into their own files, whose names stay the same between releases. Now an
+    update is about 13 KB.
+</p>
+
+<h2>Built with an AI pair programmer</h2>
+<p>
+    I built Remind with <strong>Claude Code</strong> (Anthropic's AI coding assistant) as my pair
+    programmer. I made the product decisions (what to build, how the lock and the reset must work, what
+    the privacy policy promises), tested everything on my own phones, and found bugs such as the Android
+    one above. Claude Code wrote much of the code with me, wrote the tests, and checked each change before
+    it went live. It took a few days to go from the first plan to a live app.
+</p>
+
+<h2>Try it</h2>
+<p>
+    Remind is free. Open <a href="https://remind.prabhudev797.in" target="_blank"
+        rel="noopener">remind.prabhudev797.in</a> on your phone, sign in with Google or your email,
+    and add your first reminder in under a minute. Then put it on your home screen and turn on
+    notifications in Settings.
+</p>
+<p>
+    Next on my list: reminders on WhatsApp. If you have feedback, use "Send feedback" in the app's
+    Settings, or write to me on <a href="https://www.linkedin.com/in/prabhudev797" target="_blank"
+        rel="noopener">LinkedIn</a>.
+</p>
+
+<div class="cta">
+    <a class="btn primary" href="https://remind.prabhudev797.in" target="_blank" rel="noopener" data-event="remind_open" data-category="Blog" data-label="Remind post bottom">Open
+        Remind →</a>
+    <a class="btn" href="https://remind.prabhudev797.in/privacy" target="_blank" rel="noopener">Privacy
+        policy</a>
+</div>

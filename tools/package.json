@@ -1,0 +1,19 @@
+{
+  "name": "portfolio-tools",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "new": "node new-post.mjs",
+    "build": "node build.mjs",
+    "test": "node --test",
+    "serve": "node serve.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "marked": "^18.3.0",
+    "sharp": "^0.35.6"
+  }
+}
