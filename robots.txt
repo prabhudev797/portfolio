@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /content/
+Disallow: /src/
+Disallow: /tools/
 
 Sitemap: https://prabhudev797.in/sitemap.xml

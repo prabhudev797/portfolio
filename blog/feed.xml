@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Prabhudev Desai: blog</title><link>https://prabhudev797.in/blog/</link><description>Notes on the apps I build, and on life along the way.</description><language>en</language>
+<atom:link href="https://prabhudev797.in/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>I built Remind: never miss a bill, renewal or birthday</title><link>https://prabhudev797.in/blog/remind/</link><guid>https://prabhudev797.in/blog/remind/</guid><pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate><description>Remind is a free reminder app for bills, EMIs, renewals, documents, birthdays and medicines, with email and phone reminders, family sharing and locked documents. How I built it with Frappe, React and a PWA.</description><category>Projects</category><category>Frappe</category><category>React</category></item>
+</channel></rss>
