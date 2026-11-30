@@ -10,14 +10,25 @@ main > section > h2, .stop h2, .turn h2 { font-size: clamp(1.9rem, 4.2vw, 3rem);
 .lede { font-size: clamp(1.05rem, 1.7vw, 1.25rem); max-width: 34em; margin: 0 0 30px; color: var(--muted); }
 .hello-go, .stop-go { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .btn.big { padding: 13px 24px; font-size: 1.05rem; font-weight: 600; border-radius: 999px; }
-.hello-art { position: relative; max-width: 480px; width: 100%; justify-self: end; }
+.hello-art { position: relative; max-width: 580px; width: 100%; justify-self: end; }
 .hello-art svg { display: block; width: 100%; overflow: visible; }
 .spin { transform-box: fill-box; transform-origin: center; }
 .gear-a { fill: var(--lilac); }
+
+.gear-room { fill: #b99aff; }
 .gear-b { fill: var(--pop); }
 .gear-hole { fill: var(--bg); }
-.braces { font: 700 120px/1 "Bricolage Grotesque", sans-serif; fill: var(--brand); text-anchor: middle; dominant-baseline: central; }
-.hello-art .gear-small { position: absolute; width: 38%; left: -13%; bottom: -13%; }
+.braces { font: 700 190px/1 "Bricolage Grotesque", sans-serif; fill: var(--brand); text-anchor: middle; dominant-baseline: central; }
+.hello-art .gear-small { position: absolute; width: 32%; left: -2%; bottom: -14%; }
+
+.say path { fill: #21133d; }
+.dark .say path { fill: #ffc23d; }
+.say text { font: 700 34px/1 "Bricolage Grotesque", sans-serif; fill: #ffc23d; text-anchor: middle; dominant-baseline: central; }
+.dark .say text { fill: #21133d; }
+@media (prefers-reduced-motion: no-preference) {
+  .say { transform-box: fill-box; transform-origin: 15% 100%; animation: say .5s cubic-bezier(.2, 1.6, .4, 1) .7s backwards; }
+}
+@keyframes say { from { transform: scale(0); } }
 
 /* The road */
 .walk { position: relative; }
@@ -119,8 +130,8 @@ html:not(.js) .road { display: none; }
 #contactForm .btn { justify-self: start; }
 
 @media (max-width: 860px) {
-  .hello { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 44px; padding-bottom: 88px; }
-  .hello-art { width: min(62vw, 270px); justify-self: end; margin-right: 8px; }
+  .hello { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 36px; padding: 20px 0 72px; }
+  .hello-art { width: min(84%, 340px); justify-self: center; order: -1; margin-bottom: 12px; }
   .stop { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-left: 46px; margin-bottom: 96px; }
   .stop:nth-of-type(even) .stop-text { order: 0; }
   .stop-art { min-height: 250px; padding: 22px; border-radius: 26px; }
@@ -135,4 +146,32 @@ html:not(.js) .road { display: none; }
   .made-grid, .kit dl div { grid-template-columns: minmax(0, 1fr); }
   .bub.code { font-size: .78rem; }
   .lane { grid-template-columns: 3.4em 1fr 2.4em; gap: 8px; }
+}
+
+/* Photos */
+.life { padding: 72px 0; }
+.life-intro { font-size: 1.15rem; color: var(--muted); margin: 0 0 28px; }
+.shots-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.shot { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; background: var(--chip); color: #fff; }
+.shot.wide { grid-column: span 2; aspect-ratio: auto; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2, .8, .2, 1); }
+.shot span { position: absolute; inset: auto 0 0; padding: 56px 16px 14px; font-size: .88rem; line-height: 1.35; background: linear-gradient(transparent, rgba(33, 19, 61, .82)); }
+.shot b { display: block; font: 600 1.02rem/1.25 "Bricolage Grotesque", sans-serif; }
+.shot:hover { text-decoration: none; }
+.shot:hover img { scale: 1.05; }
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #171027; color: #f1eaff; touch-action: pan-y pinch-zoom; }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.viewer img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.viewer p { margin: 0; padding: 14px 70px 18px; text-align: center; }
+.viewer button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(23, 16, 39, .72); color: #fff; font-size: 22px; cursor: pointer; }
+.viewer [data-go] { top: calc(50% - 24px); }
+.viewer [data-go="-1"] { left: 12px; }
+.viewer [data-go="1"] { right: 12px; }
+.viewer [data-close] { top: 12px; right: 12px; font-size: 28px; }
+@media (max-width: 860px) {
+  .shots-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .shot { border-radius: 16px; }
+  .shot.wide { aspect-ratio: 3 / 2; }
+  .shot span { padding: 44px 12px 10px; font-size: .8rem; }
+  .shot b { font-size: .92rem; }
 }

@@ -58,11 +58,45 @@
     if (!still.matches) for (const g of spins) g.style.transform = `rotate(${scrollY * g.dataset.spin}deg)`;
   }
 
+  // The eyes follow the mouse. Without one, they look at the middle of the screen, so down as the page scrolls.
+  const irises = [...document.querySelectorAll('.iris')];
+  const parts = [['.iris', 2], ['.glint', -5], ['.turn-slow', 0.3]] // eyes behind the lenses, the shine on them, the whole portrait
+    .flatMap(([q, k]) => [...document.querySelectorAll(q)].map((el) => [el, k]));
+  const art = document.querySelector('.hello-art');
+  const eye = { x: 0, y: 0, toX: 0, toY: 0 };
+  let mouse = null;
+  let looking = false;
+  function look() {
+    if (still.matches || !irises.length) return;
+    const r = art.getBoundingClientRect();
+    if (r.bottom < 0) return;
+    const target = mouse || (scrollY > 8 ? { x: innerWidth / 2, y: innerHeight / 2 } : null);
+    const dx = target ? target.x - (r.left + r.width * 0.53) : 0;
+    const dy = target ? target.y - (r.top + r.height * 0.5) : 0;
+    const far = Math.hypot(dx, dy) + r.width * 0.35;
+    eye.toX = target ? (dx / far) * 8 : 0;
+    eye.toY = target ? (dy / far) * 5 : 0;
+    if (!looking) { looking = true; requestAnimationFrame(move); }
+  }
+  function move() {
+    eye.x += (eye.toX - eye.x) * 0.16;
+    eye.y += (eye.toY - eye.y) * 0.16;
+    for (const [el, k] of parts) el.setAttribute('transform', `translate(${(eye.x * k).toFixed(2)} ${(eye.y * k).toFixed(2)})`);
+    looking = Math.abs(eye.toX - eye.x) + Math.abs(eye.toY - eye.y) > 0.03;
+    if (looking) requestAnimationFrame(move);
+  }
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mouse = { x: e.clientX, y: e.clientY };
+    look();
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { mouse = null; look(); });
+
   let queued = false;
   addEventListener('scroll', () => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; draw(); });
+    requestAnimationFrame(() => { queued = false; draw(); look(); });
   }, { passive: true });
   new ResizeObserver(build).observe(walk);
 
@@ -70,4 +104,45 @@
     for (const e of es) if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
   }, { threshold: 0.6 });
   for (const s of stops) io.observe(s.querySelector('.stop-art'));
+
+  // Photo viewer. Without it, each photo is a plain link to the large file.
+  const viewer = document.getElementById('viewer');
+  if (viewer && viewer.showModal) {
+    const shots = [...document.querySelectorAll('.shot')];
+    const big = viewer.querySelector('img');
+    const text = viewer.querySelector('p');
+    let now = 0;
+    const show = (i) => {
+      now = (i + shots.length) % shots.length;
+      const label = shots[now].querySelector('span');
+      const place = label.querySelector('b').textContent;
+      big.src = shots[now].href;
+      big.alt = shots[now].querySelector('img').alt;
+      text.textContent = `${place}, ${label.lastChild.textContent.trim()} (${now + 1} of ${shots.length})`;
+    };
+    shots.forEach((a, i) => a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      show(i);
+      viewer.showModal();
+    }));
+    viewer.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b && b.dataset.go) show(now + Number(b.dataset.go));
+      else if (b) viewer.close();
+    });
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(now - 1);
+      if (e.key === 'ArrowRight') show(now + 1);
+    });
+    let startX = null;
+    viewer.addEventListener('touchstart', (e) => { startX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    viewer.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(now + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+    viewer.addEventListener('close', () => { big.removeAttribute('src'); shots[now].focus(); });
+  }
 })();

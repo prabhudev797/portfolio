@@ -25,7 +25,7 @@ const emitPage = (p, html) => emit(`${p.slice(1)}index.html`, html);
 
 // ---- CSS and JS -----------------------------------------------------------
 async function asset(src, out, loader) {
-  const { code } = await transform(read(src), { loader, minify: true, target: ['es2020', 'safari14'] });
+  const { code } = await transform(read(src), { loader, minify: true, target: ['es2020', 'safari14.1'] });
   emit(out, code);
   return createHash('sha256').update(code).digest('hex').slice(0, 10);
 }
@@ -272,6 +272,11 @@ ${maps.map(([p, d]) => `  <url><loc>${url(p)}</loc>${d ? `<lastmod>${d}</lastmod
 `);
 
 const home = read('src/home.html');
+// Home page photos are tracked like blog photos, so a removed one is overwritten too.
+for (const [, f] of home.matchAll(/"\/(photos\/[^"]+)"/g)) {
+  if (!fs.existsSync(at(f)) || isBlank(f)) throw new Error(`src/home.html: ${f} is missing or was taken down`);
+  images.add(f);
+}
 const latest = posts.length ? `<section id="latest" aria-labelledby="latest-title">
     <h2 id="latest-title">The story continues on the blog</h2>
     <div class="post-list three">${posts.slice(0, 3).map((p) => card(p, 3)).join('\n')}</div>
